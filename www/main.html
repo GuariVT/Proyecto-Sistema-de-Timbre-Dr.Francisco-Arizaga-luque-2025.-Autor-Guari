@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal - Sistema de Timbres | U.E. Dr. Francisco Arizaga Luque</title>
+    
+    <!-- Font Awesome eliminado: se usan emojis nativos -->
+    
+    <!-- FullCalendar LOCAL -->
+    <link href="/fullcalendar/main.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-body">
+    <div class="animal-background"></div>
+    
+    <header class="main-header">
+        <div class="header-content">
+                <div class="header-left">
+                <img src="logo1.png" alt="Logo" class="header-logo header-img" />
+                <div class="header-text">
+                    <h1>Sistema de Timbres</h1>
+                    <p>U.E. Dr. Francisco Arizaga Luque</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <button id="calendarTab" class="nav-btn active" data-section="calendarSection">
+                    📅 Calendario
+                </button>
+                <button id="dayAdjustmentTab" class="nav-btn" data-section="dayAdjustmentSection">
+                    ⏰ Ajuste de Día
+                </button>
+                <button id="summaryTab" class="nav-btn" data-section="summarySection">
+                    📋 Resumen
+                </button>
+                <button id="themeToggleBtn" class="theme-toggle-btn">
+                    🌙 Modo Oscuro
+                </button>
+                <button id="logoutBtn" class="nav-btn logout">
+                    🚪 Cerrar Sesión
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- ==================== CALENDARIO ==================== -->
+        <section id="calendarSection" class="content-section active">
+            <div class="section-header">
+                <h2>📅 Calendario de Timbres</h2>
+                <p>ℹ️ Haz clic en cualquier día para configurar los timbres</p>
+            </div>
+            <div class="calendar-container">
+                <div id="calendar"></div>
+            </div>
+        </section>
+
+        <!-- ==================== CREAR PLANTILLA (AJUSTE DE DÍA) ==================== -->
+        <section id="dayAdjustmentSection" class="content-section">
+            <div class="section-header">
+                <h2>⏰ Configurar Ajuste de Día</h2>
+                <p>ℹ️ Crea y guarda plantillas de horarios para aplicar rápidamente</p>
+            </div>
+            
+            <div class="day-adjustment-content">
+                <div class="adjustment-form-container">
+                    <h3>➕ Crear Nuevo Ajuste</h3>
+                    <form id="adjustmentForm" class="adjustment-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adjustmentTime">⏰ Hora</label>
+                                <input type="time" id="adjustmentTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adjustmentDuration">⏱️ Duración (segundos)</label>
+                                <input type="number" id="adjustmentDuration" value="5" min="1" max="60" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="adjustmentTitle">🔔 Título del Evento</label>
+                            <input type="text" id="adjustmentTitle" value="Timbre" placeholder="Ej: Inicio de clases" required>
+                        </div>
+                        <button type="submit" class="add-adjustment-btn">
+                            ➕ Agregar Timbre
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="adjustment-preview-container">
+                    <h3>📋 Vista Previa del Ajuste</h3>
+                    <div id="adjustmentPreviewList" class="adjustment-preview-list">
+                        <p class="no-adjustments"><span class="emoji" aria-hidden="true">🕊️</span> No hay timbres en este ajuste</p>
+                    </div>
+                    <div class="adjustment-actions">
+                        <button id="saveAdjustmentBtn" class="save-adjustment-btn" disabled>
+                            💾 Guardar Ajuste
+                        </button>
+                        <button id="clearAdjustmentBtn" class="clear-adjustment-btn">
+                            🗑️ Limpiar Todo
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="saved-adjustments-container">
+                <h3>📂 Ajustes Guardados</h3>
+                    <div id="savedAdjustmentsList" class="saved-adjustments-list">
+                    <p class="no-saved-adjustments"><span class="emoji" aria-hidden="true">🐢</span> No hay ajustes guardados</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONFIGURAR DÍA SELECCIONADO ==================== -->
+        <section id="dayConfigSection" class="content-section">
+            <div class="section-header">
+                <button id="backToCalendar" class="back-btn">
+                    ↩️ Volver al Calendario
+                </button>
+                <h2>🔔 Configurar Timbres - <span id="selectedDate"></span></h2>
+                <p>ℹ️ Configura los timbres para el día seleccionado</p>
+            </div>
+            
+            <div class="day-config-content">
+                <div class="config-form-container">
+                    <h3>➕ Agregar Nuevo Timbre</h3>
+                    <form id="scheduleForm" class="schedule-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventTime">⏰ Hora</label>
+                                <input type="time" id="eventTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventDuration">⏱️ Duración (segundos)</label>
+                                <input type="number" id="eventDuration" value="5" min="1" max="60" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventTitle">🔔 Título del Evento</label>
+                            <input type="text" id="eventTitle" value="Timbre" placeholder="Ej: Inicio de clases" required>
+                        </div>
+                        <button type="submit" class="add-event-btn">
+                            ➕ Agregar Timbre
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="day-events-container">
+                    <h3>📋 Timbres Programados</h3>
+                    <div id="dayEventsList" class="day-events-list">
+                        <p class="no-events"><span class="emoji" aria-hidden="true">🕊️</span> No hay timbres programados para este día</p>
+                    </div>
+                </div>
+                
+                <div class="quick-apply-container">
+                    <h3>✨ Aplicar Ajuste Rápido</h3>
+                        <div id="quickApplyList" class="quick-apply-list">
+                        <p class="no-quick-apply"><span class="emoji" aria-hidden="true">🐸</span> No hay ajustes disponibles para aplicar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== RESUMEN ==================== -->
+        <section id="summarySection" class="content-section">
+            <div class="section-header">
+                <div class="section-header-content">
+                    <h2>📋 Resumen de Todos los Timbres</h2>
+                    <p>ℹ️ Vista completa de todos los timbres programados</p>
+                </div>
+                <button id="exportBtn" class="export-btn">
+                    ⬇️ Exportar a TXT
+                </button>
+            </div>
+            <div class="summary-container">
+                <div class="summary-filters">
+                    <div class="filter-group">
+                        <label for="dateFilter">📆 Filtrar por fecha:</label>
+                        <input type="date" id="dateFilter">
+                    </div>
+                    <div class="filter-group">
+                        <label for="searchFilter">🔍 Buscar:</label>
+                        <input type="text" id="searchFilter" placeholder="Buscar timbres...">
+                    </div>
+                </div>
+                    <div id="summaryEventsList" class="summary-events-list">
+                    <p class="no-events"><span class="emoji" aria-hidden="true">🐢</span> No hay timbres programados</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL CONFIRMACIÓN ==================== -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+                <div class="modal-header">
+                <h3><span class="emoji" aria-hidden="true">🕊️</span> Confirmación</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">¿Quieres configurar los timbres del día seleccionado?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmCancel" class="modal-btn cancel">
+                    ❌ Cancelar
+                </button>
+                <button id="confirmAccept" class="modal-btn accept">
+                    ✅ Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL GUARDAR AJUSTE ==================== -->
+    <div id="saveAdjustmentModal" class="modal">
+        <div class="modal-content">
+                <div class="modal-header">
+                <h3>💾 Guardar Ajuste de Hora</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="adjustmentName">🔖 Nombre del Ajuste</label>
+                    <input type="text" id="adjustmentName" placeholder="Ej: Horario Normal, Horario Corto" required>
+                </div>
+                <p class="modal-description">
+                    ℹ️
+                    Este ajuste se guardará y podrás aplicarlo rápidamente a cualquier día.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button id="saveAdjustmentCancel" class="modal-btn cancel">
+                    ❌ Cancelar
+                </button>
+                <button id="saveAdjustmentConfirm" class="modal-btn accept">
+                    ✅ Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL INFORMACIÓN ==================== -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ℹ️ Información</h3>
+            </div>
+            <div class="modal-body">
+                <p id="infoMessage">Operación completada correctamente.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="infoConfirm" class="modal-btn accept">
+                    ✅ Aceptar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Scripts LOCALES -->
+    <script src="/fullcalendar/main.min.js"></script>
+    <script src="/fullcalendar/locales/es.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMainApp();
+            
+            // Mejoras de interactividad
+            enhanceUserInteractions();
+        });
+
+        function enhanceUserInteractions() {
+            // Navegación mejorada entre pestañas
+            const navButtons = document.querySelectorAll('.nav-btn[data-section]');
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Remover clase active de todos los botones y secciones
+                    navButtons.forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Agregar clase active al botón y sección seleccionados
+                    this.classList.add('active');
+                    document.getElementById(targetSection).classList.add('active');
+                    
+                    // Mostrar toast de confirmación
+                    showToast(`Navegando a ${this.textContent.trim()}`, 'info');
+                });
+            });
+
+            // Verificar tema al cargar
+            const themeToggle = document.getElementById('themeToggleBtn');
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                if (themeToggle) themeToggle.innerHTML = '☀️ Modo Claro';
+            }
+
+            // Efectos de hover mejorados para botones
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Mejora de formularios: el manejo de estado de carga se realiza
+            // específicamente en los controladores de cada formulario dentro
+            // de `script.js` para evitar botones bloqueados.
+        }
+
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+
+            const iconsEmoji = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+
+            toast.innerHTML = `
+                <div class="toast-icon">
+                    ${iconsEmoji[type] || 'ℹ️'}
+                </div>
+                <div class="toast-content">
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close">
+                    ✖️
+                </button>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            // Mostrar toast
+            setTimeout(() => toast.classList.add('toast-show'), 100);
+
+            // Auto-remover después de 5 segundos
+            setTimeout(() => {
+                toast.classList.remove('toast-show');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+
+            // Cerrar manualmente
+            toast.querySelector('.toast-close').addEventListener('click', () => {
+                toast.classList.remove('toast-show');
+                setTimeout(() => toast.remove(), 300);
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a247fe74c769af8',t:'MTc2Mzc3MzMyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Sistema de Timbres | U.E. Dr. Francisco Arizaga Luque</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="login-body">
+  <div class="animal-background"></div>
+
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+      <img src="logo1.png" alt="Logo" class="login-logo login-img" />
+        <h1 id="loginTitle">U.E. Dr. Francisco Arizaga Luque</h1>
+        <p class="login-subtitle">Sistema de Timbres Automático</p>
+      </div>
+
+      <form id="loginForm" action="/login" method="POST" class="login-form" role="form" aria-labelledby="loginTitle">
+        <div class="input-group">
+          <span class="emoji" aria-hidden="true">👤</span>
+          <label for="username" class="visually-hidden">Usuario</label>
+          <input id="username" type="text" name="username" placeholder="Usuario" required autocomplete="username" aria-required="true">
+        </div>
+
+        <div class="input-group">
+          <span class="emoji" aria-hidden="true">🔒</span>
+          <label for="password" class="visually-hidden">Contraseña</label>
+          <input id="password" type="password" name="password" placeholder="Contraseña" required autocomplete="current-password" aria-required="true">
+        </div>
+
+        <button type="submit" class="login-btn" aria-label="Ingresar al sistema">
+          <span class="emoji" aria-hidden="true">🔐</span>
+          <span class="btn-text">Ingresar al Sistema</span>
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <p>ℹ️ Credenciales: <strong>admin</strong> / <strong>pass</strong></p>
+        <p class="school-motto">
+          ❤️ ¡Por una educación con disciplina y alegría! ❤️
+        </p>
+      </div>
+    </div>
+
+    <div class="login-animals">
+      <span class="emoji animal-icon" aria-hidden="true">🐱</span>
+      <span class="emoji animal-icon" aria-hidden="true">🐸</span>
+      <span class="emoji animal-icon" aria-hidden="true">🐟</span>
+      <span class="emoji animal-icon" aria-hidden="true">🐢</span>
+    </div>
+  </div>
+
+  <script>
+    // Tema oscuro también en login
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+
+    // Mejora del formulario de login
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('.login-btn');
+      const originalText = submitBtn.innerHTML;
+      
+      // Efecto de carga
+      submitBtn.innerHTML = '⏳ Verificando...';
+      submitBtn.disabled = true;
+      
+      // Simular verificación (en producción esto sería una petición real)
+      setTimeout(() => {
+        this.submit();
+      }, 1500);
+    });
+
+    // Efectos de entrada mejorados
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('.input-group input');
+      inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+          this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+          if (!this.value) {
+            this.parentElement.classList.remove('focused');
+          }
+        });
+      });
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a24806edf639af8',t:'MTc2Mzc3MzM1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
